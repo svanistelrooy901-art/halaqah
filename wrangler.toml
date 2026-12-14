@@ -1,0 +1,24 @@
+# Halaqah pilot — Cloudflare Worker + D1.
+# Local only for now: no Cloudflare resources exist yet. database_id is a placeholder until
+# Mamu approves creating the D1 database (see docs/PILOT.md).
+name = "halaqah-pilot"
+main = "src/worker.js"
+compatibility_date = "2025-09-01"
+
+[build]
+command = "node scripts/build.mjs"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "halaqah-pilot"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[vars]
+APP_ENV = "local"

@@ -1,0 +1,17 @@
+{
+  "name": "halaqah",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "db:migrate": "wrangler d1 migrations apply DB --local",
+    "db:seed": "wrangler d1 execute DB --local --file seed/synthetic.sql",
+    "admin:invite": "node scripts/admin-invite.mjs",
+    "dev": "wrangler dev --local",
+    "demo": "python3 -m http.server 4173 --directory dist",
+    "test": "node tests/acceptance.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.40.0"
+  }
+}

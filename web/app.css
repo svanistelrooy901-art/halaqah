@@ -1,0 +1,19 @@
+/* Real (pilot) app additions on top of the shared style.css. */
+body.signed-out .sidebar,body.signed-out .header-tabs{display:none}
+body.signed-out .shell{margin-left:0}
+.auth-card{max-width:420px;margin:40px auto}
+.auth-card h1{margin-bottom:6px}
+.auth-card .field input{width:100%}
+.auth-card .primary{width:100%;margin-top:8px}
+.field input[type=text],.field input[type=tel],.field input[type=password]{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.inline-form{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));align-items:end;margin-bottom:14px}
+.inline-form .field{margin:0}
+.inline-form input,.inline-form select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.invite-box{background:#f4f7f0;border:1px dashed #9db8a3;border-radius:14px;padding:14px;margin:12px 0;word-break:break-all}
+.invite-box .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.person-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.person-row small{display:block;color:var(--muted)}
+.pill-list{display:flex;gap:6px;flex-wrap:wrap}
+.logout{border:0;background:#fff;border-radius:12px;padding:8px 12px;cursor:pointer}
+.att-chips .chip.selected{background:var(--green);color:#fff}
+@media(max-width:600px){.auth-card{margin:16px auto}.logout{font-size:13px;min-height:44px}.person-row small{font-size:12px}}

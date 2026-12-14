@@ -20,3 +20,20 @@ body{background:var(--paper);font-family:'DM Sans',sans-serif;font-size:13px}but
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 .child-summary{background:#e5eedf;border:1px solid #dfe8d7;border-radius:19px;padding:24px;margin-bottom:23px;display:flex;align-items:center;justify-content:space-between}.child-summary h2{font:500 24px/1.5 'DM Sans',sans-serif;letter-spacing:-.7px;margin-top:10px}.child-summary p{color:#7b8d6e;font-size:11px}.child-summary .eyebrow{color:#728c61}.child-summary .welcome-badge{color:#5c7d49;border-color:#bacdae}.dashboard-table td{font-size:12px}.table-person b{font-size:12px}.table-person small,.dashboard-table td>small{font-size:9px}.reading-book{font-size:11px}.status-badge{font-size:9px}.board-footer,.stat-foot{font-size:10px}.stat-heading{font-size:12px}.demo-pill{color:#7d6a42}.dashboard-table th{color:#76836b}.table-person small,.dashboard-table td>small{color:#7d8b71}.stat-foot{color:#7d8b71}.progress-note{color:#7c8d6b}.activity-empty p{color:#7c8d6b}.dashboard-intro p{color:#6b7d61}.today-label{color:#62795b}@media(max-width:600px){.table-person b{font-size:10px}.table-person small,.dashboard-table td>small{font-size:8px}.reading-book{font-size:10px}.status-badge{font-size:7px}.stat-heading{font-size:9px}.stat-foot{font-size:8px}.board-footer{font-size:8px}.child-summary{padding:18px}.child-summary h2{font-size:21px}}
+
+/* Phone readability — 14 Dec 2026. Floor small labels at 11px and key teacher controls at 12–13px;
+   form fields at 16px so mobile browsers don't zoom in; tap targets at least 44px. */
+@media(max-width:600px){
+.nav-label,.demo-pill,.eyebrow,.tag,.tiny,.number-label,.save-status,th,footer,.brand-sub,.nav-item,.date,.stat p,.student-head .tag,.institution small,.brand small,.header-person small,.today-label,.stat-foot,.card .subtitle,.segmented button,.segmented span,.dashboard-table th,.table-person small,.dashboard-table td>small,.status-badge,.board-footer,.text-button,.dial-value>span,.dial-metrics span,.dial-metrics small,.progress-note,.activity-empty p,.activity-list p,.activity-list .tiny,.next-label,.next-class-body p,.header-tab,.stat-heading,.nav-text,.dashboard-table td,.board-footer .text-button{font-size:11px}
+.chip,.primary,.secondary,.last-record,.notice,.field>label,.field-label,.table-person b,.reading-book,.student small{font-size:13px}
+.student-name{font-size:14px}
+input,select,textarea,.header-right select,.board-search input,.search{font-size:16px}
+.chip,.primary,.secondary,.student,.row-open,.stepper button{min-height:44px}
+.chip{display:inline-flex;align-items:center}
+.row-open{min-width:44px}
+.header-person{display:none}
+.header-right select{width:auto;max-width:120px;padding:8px 10px}
+.nav-item{width:64px;min-width:64px}
+.nav-text{font-size:10px;max-width:60px;text-overflow:ellipsis}
+.nav-expanded .nav-item{width:64px}
+}

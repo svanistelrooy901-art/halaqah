@@ -1,0 +1,17 @@
+// Prints a one-time invite link for the seeded admin (local D1 only).
+// Usage: npm run admin:invite [-- --user user-admin --base http://localhost:8787]
+import { execFileSync } from 'node:child_process';
+import { createHash, randomBytes, randomUUID } from 'node:crypto';
+
+const arg = (name, fallback) => { const i = process.argv.indexOf(`--${name}`); return i > -1 ? process.argv[i + 1] : fallback; };
+const userId = arg('user', 'user-admin');
+const base = arg('base', 'http://localhost:8787');
+if (!/^[A-Za-z0-9-]+$/.test(userId)) throw new Error('bad user id');
+
+const token = randomBytes(32).toString('base64url');
+const hash = createHash('sha256').update(token).digest('hex');
+const expires = new Date(Date.now() + 7 * 864e5).toISOString();
+const sql = `UPDATE invites SET used_at = datetime('now') WHERE user_id = '${userId}' AND used_at IS NULL;
+INSERT INTO invites (id, user_id, token_hash, expires_at) VALUES ('${randomUUID()}', '${userId}', '${hash}', '${expires}');`;
+execFileSync('npx', ['wrangler', 'd1', 'execute', 'DB', '--local', '--command', sql], { stdio: 'inherit' });
+console.log(`\nInvite link (valid 7 days, one use):\n${base}/#/jemputan/${token}\n`);
