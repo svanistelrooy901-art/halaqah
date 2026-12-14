@@ -1,6 +1,6 @@
 # Halaqah pilot — Cloudflare Worker + D1.
-# Local only for now: no Cloudflare resources exist yet. database_id is a placeholder until
-# Mamu approves creating the D1 database (see docs/PILOT.md).
+# Default config runs locally (wrangler dev --local). Staging is [env.staging] below:
+# its D1 database halaqah-staging exists on Mamu's account (created 14 Dec 2026, synthetic data only).
 name = "halaqah-pilot"
 main = "src/worker.js"
 compatibility_date = "2025-09-01"
@@ -22,3 +22,17 @@ migrations_dir = "migrations"
 
 [vars]
 APP_ENV = "local"
+
+# Staging: deploy with `npm run deploy:staging` (free plan, workers.dev address, synthetic data only).
+[env.staging]
+name = "halaqah-staging"
+workers_dev = true
+
+[[env.staging.d1_databases]]
+binding = "DB"
+database_name = "halaqah-staging"
+database_id = "80358c8b-1663-43bd-be55-46f222d1cdcf"
+migrations_dir = "migrations"
+
+[env.staging.vars]
+APP_ENV = "staging"

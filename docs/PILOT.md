@@ -28,9 +28,19 @@ npm test               # with dev running in another terminal
 
 Admin adds a person and gets a one-time invite link (7 days) to send on WhatsApp. The person opens it and sets a password. Login ID is the phone number (`012-…` and `6012…` both work).
 
+## Staging
+
+The D1 database `halaqah-staging` exists (APAC, synthetic data loaded, migration 0001 recorded). The Worker is deployed from a computer signed in to Cloudflare:
+
+```
+npm install
+npx wrangler login
+npm run deploy:staging
+npm run admin:invite -- --env staging --base https://<address printed by deploy>
+```
+
 ## Not done yet (needs Mamu)
 
-- Create the D1 database and Worker on Cloudflare. `wrangler.toml` has a placeholder `database_id`.
 - Workers Paid (USD 5/month) before real passwords, for the password hashing CPU time.
 - A staging deploy, to check on a real phone (AT13).
 - Domain or URL for the pilot.
