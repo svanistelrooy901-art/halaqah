@@ -12,7 +12,10 @@ const RUN = randomBytes(3).toString('hex');
 const results = [];
 const check = (id, name, cond, detail = '') => { results.push({ id, name, ok: Boolean(cond), detail }); };
 
+// HALAQAH_SQLITE=<file> points at the database of scripts/local-server.mjs instead of wrangler's local D1.
+const sqliteDb = process.env.HALAQAH_SQLITE ? new (await import('node:sqlite')).DatabaseSync(process.env.HALAQAH_SQLITE) : null;
 function sql(command) {
+  if (sqliteDb) { sqliteDb.exec(command); return; }
   execFileSync('npx', ['wrangler', 'd1', 'execute', 'DB', '--local', '--command', command], { stdio: 'pipe', env: { ...process.env, WRANGLER_SEND_METRICS: 'false' } });
 }
 function makeInviteSql(userId, { expired = false } = {}) {

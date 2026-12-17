@@ -10,7 +10,9 @@
     "dev": "wrangler dev --local",
     "demo": "python3 -m http.server 4173 --directory dist",
     "test": "node tests/acceptance.mjs",
-    "deploy:staging": "wrangler deploy --config wrangler.toml --env staging"
+    "deploy:staging": "wrangler deploy --config wrangler.toml --env staging",
+    "dev:local": "node scripts/build.mjs && node scripts/local-server.mjs",
+    "test:fees": "node tests/fees.mjs"
   },
   "devDependencies": {
     "wrangler": "^4.40.0"

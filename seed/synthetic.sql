@@ -25,3 +25,6 @@ INSERT INTO users (id, institution_id, name, login_id) VALUES
   ('user-admin', 'inst-assaadah', 'Pentadbir Contoh', '60100000001');
 INSERT INTO user_roles (user_id, institution_id, role) VALUES
   ('user-admin', 'inst-assaadah', 'admin');
+
+-- Fee settings start empty (fee 0 = no bills). Admin fills them in on Tetapan yuran.
+INSERT OR IGNORE INTO fee_settings (institution_id) VALUES ('inst-assaadah');

@@ -23,6 +23,16 @@ migrations_dir = "migrations"
 [vars]
 APP_ENV = "local"
 
+# Fees (migration 0002). Optional settings, all OFF unless set:
+#   EMAIL_MODE = "send" plus an [[send_email]] binding named EMAIL and EMAIL_FROM on the surau's own domain
+#     turns on reminder emails (Cloudflare Email needs Workers Paid). Without them reminders are only logged.
+#   PUBLIC_URL = "https://..."  link to the portal inside reminder emails.
+#   INSTITUTION_ID = "inst-..." which institution public sign-up joins (defaults to the first one).
+#   TURNSTILE_SITE_KEY (var) + TURNSTILE_SECRET (secret) add a Cloudflare Turnstile check to sign-up.
+# Daily job (makes monthly bills, sends reminders). Not enabled anywhere yet; needs Mamu's yes:
+# [triggers]
+# crons = ["0 23 * * *"]   # 07:00 Malaysia time
+
 # Staging: deploy with `npm run deploy:staging` (free plan, workers.dev address, synthetic data only).
 [env.staging]
 name = "halaqah-staging"
