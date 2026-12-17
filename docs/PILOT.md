@@ -36,7 +36,7 @@ The D1 database `halaqah-staging` exists (APAC, synthetic data loaded, migration
 npm install
 npx wrangler login
 npm run deploy:staging
-npm run admin:invite -- --env staging --base https://<address printed by deploy>
+npm run admin:invite -- --env staging --base https://halaqah-staging.svanistelrooy901.workers.dev
 ```
 
 ## Not done yet (needs Mamu)
